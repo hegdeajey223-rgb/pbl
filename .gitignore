@@ -1,6 +1,0 @@
-.vscode/
-private_data/
-private_uploads/
-*.sqlite
-*.sqlite-*
-*.log
