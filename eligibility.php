@@ -8,6 +8,22 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
+session_set_cookie_params([
+    "httponly" => true,
+    "secure" => (
+        (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off")
+        || (($_SERVER["HTTP_X_FORWARDED_PROTO"] ?? "") === "https")
+    ),
+    "samesite" => "Lax",
+]);
+session_start();
+
+if (!isset($_SESSION["student_user"])) {
+    http_response_code(401);
+    echo json_encode(["error" => "Sign in to check scholarship eligibility."]);
+    exit;
+}
+
 require_once "eligibility_rules.php";
 
 $result = validateScholarshipInput($_POST);

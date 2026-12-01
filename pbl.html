@@ -38,7 +38,13 @@
                 <h2>Find a scholarship that matches your future</h2>
                 <p>Check eligibility, compare scheme conditions, and submit applications in one place.</p>
             </div>
-            <button type="button" class="hero-button" onclick="scrollToScholarships()">Explore Scholarships</button>
+            <button
+                type="button"
+                id="exploreScholarshipsButton"
+                class="hero-button"
+                onclick="scrollToScholarships()">
+                Sign In to Explore Scholarships
+            </button>
         </div>
     </section>
 
@@ -451,8 +457,8 @@
         <div class="auth-backdrop" onclick="closeAuthModal()"></div>
         <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
             <button type="button" class="auth-close" aria-label="Close sign-in" onclick="closeAuthModal()">×</button>
-            <h2 id="authTitle">Sign in to apply</h2>
-            <p id="authDescription">Use your student account to continue.</p>
+            <h2 id="authTitle">Sign in to access scholarships</h2>
+            <p id="authDescription">Sign in or create an account to view scholarships and apply.</p>
             <div class="auth-tabs" role="tablist">
                 <button type="button" id="loginTab" class="active" onclick="setAuthMode('login')">Sign In</button>
                 <button type="button" id="registerTab" onclick="setAuthMode('register')">Create Account</button>

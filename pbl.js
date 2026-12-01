@@ -3,14 +3,22 @@ let selectedApplicationScheme = "";
 let signedInUser = null;
 let authMode = "login";
 let authCsrfToken = "";
+let returnToApplicationAfterSignIn = false;
+let authStatusPromise = null;
 
 async function loadAuthStatus() {
     try {
         const response = await fetch("auth.php");
         const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to check sign-in status.");
+        }
         signedInUser = data.signedIn ? data.user : null;
         authCsrfToken = data.csrfToken || "";
         updateAccountButton();
+        if (signedInUser) {
+            showScholarships();
+        }
     } catch (error) {
         console.error("Unable to check sign-in status:", error);
     }
@@ -18,12 +26,15 @@ async function loadAuthStatus() {
 
 function updateAccountButton() {
     const button = document.getElementById("headerAccountButton");
+    const exploreButton = document.getElementById("exploreScholarshipsButton");
     if (signedInUser) {
         button.textContent = `Sign Out · ${signedInUser.name.split(" ")[0]}`;
         button.onclick = signOut;
+        exploreButton.textContent = "Explore Scholarships";
     } else {
         button.textContent = "Sign In";
         button.onclick = openAuthModal;
+        exploreButton.textContent = "Sign In to Explore Scholarships";
     }
 }
 
@@ -51,9 +62,9 @@ function setAuthMode(mode) {
     document.getElementById("authPassword").autocomplete =
         register ? "new-password" : "current-password";
     document.getElementById("authTitle").textContent =
-        register ? "Create your account" : "Sign in to apply";
+        register ? "Create your account" : "Sign in to access scholarships";
     document.getElementById("authDescription").textContent =
-        register ? "Create an account before submitting an application." : "Use your student account to continue.";
+        register ? "Create an account to view scholarships and apply." : "Use your student account to view scholarships and apply.";
     document.getElementById("authSubmit").textContent =
         register ? "Create Account" : "Sign In";
     document.getElementById("authStatus").textContent = "";
@@ -88,8 +99,11 @@ async function submitAuth(event) {
         authCsrfToken = data.csrfToken || authCsrfToken;
         updateAccountButton();
         closeAuthModal();
-        if (selectedApplicationScheme) {
+        if (returnToApplicationAfterSignIn && selectedApplicationScheme) {
+            returnToApplicationAfterSignIn = false;
             openApplication(selectedApplicationScheme);
+        } else {
+            showScholarships();
         }
     } catch (error) {
         status.textContent = error.message;
@@ -104,26 +118,59 @@ async function signOut() {
         csrf_token: authCsrfToken
     });
     try {
-        await fetch("auth.php", {
+        const response = await fetch("auth.php", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body
         });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to sign out.");
+        }
+        signedInUser = null;
+        selectedApplicationScheme = "";
+        returnToApplicationAfterSignIn = false;
+        currentEligibility = null;
+        document.getElementById("application-panel").hidden = true;
+        document.getElementById("eligibility-form").style.display = "none";
+        document.getElementById("scholarship-page").style.display = "none";
+        document.getElementById("home").style.display = "block";
+        document.getElementById("result").replaceChildren();
+        document.getElementById("eligibilityForm").reset();
+        updateAccountButton();
+        window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
         console.error("Unable to sign out:", error);
+        window.alert(error.message || "Unable to sign out. Please try again.");
     }
-    signedInUser = null;
-    document.getElementById("application-panel").hidden = true;
-    updateAccountButton();
 }
 
-function scrollToScholarships() {
+async function scrollToScholarships() {
+    if (authStatusPromise) {
+        await authStatusPromise;
+    }
+    if (!signedInUser) {
+        openAuthModal();
+        return;
+    }
+    showScholarships();
+}
+
+function showScholarships() {
+    if (!signedInUser) {
+        openAuthModal();
+        return;
+    }
     document.getElementById("home").style.display = "none";
     document.getElementById("scholarship-page").style.display = "block";
     document.getElementById("scholarship-page").scrollIntoView({ behavior: "smooth" });
 }
 
 function showForm(gender) {
+    if (!signedInUser) {
+        openAuthModal();
+        return;
+    }
     document.getElementById("home").style.display = "none";
     document.getElementById("scholarship-page").style.display = "none";
     document.getElementById("eligibility-form").style.display = "block";
@@ -154,6 +201,10 @@ function updateGenderQuestions(gender) {
 
 async function checkEligibility(event) {
     event.preventDefault();
+    if (!signedInUser) {
+        openAuthModal();
+        return;
+    }
 
     const form = document.getElementById("eligibilityForm");
     if (!form.reportValidity()) {
@@ -241,6 +292,7 @@ function openApplication(scheme) {
 
     if (!signedInUser) {
         selectedApplicationScheme = scheme;
+        returnToApplicationAfterSignIn = true;
         openAuthModal();
         return;
     }
@@ -316,7 +368,8 @@ function goBack() {
     document.getElementById("eligibilityForm").reset();
     document.getElementById("selectedScheme").textContent = "";
     currentEligibility = null;
+    selectedApplicationScheme = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-loadAuthStatus();
+authStatusPromise = loadAuthStatus();
