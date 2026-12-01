@@ -18,17 +18,35 @@
     <header>
         <h1>Scholarship & Government Schemes</h1>
         <p>Eligibility Checker Portal</p>
-        <nav class="portal-tabs" aria-label="Portal navigation">
-            <a class="portal-tab active" href="/">Scholarship Portal</a>
-        </nav>
+        <div class="header-actions">
+            <nav class="portal-tabs" aria-label="Portal navigation">
+                <a class="portal-tab active" href="/">Home</a>
+            </nav>
+            <button type="button" id="headerAccountButton" class="account-button" onclick="openAuthModal()">
+                Sign In
+            </button>
+        </div>
     </header>
 
 
-    <!-- ================= HOME PAGE ================= -->
+    <!-- ================= LANDING PAGE ================= -->
 
-    <section id="home">
+    <section id="home" class="landing-page">
+        <div class="home-hero">
+            <div>
+                <p class="hero-kicker">Student scholarship support</p>
+                <h2>Find a scholarship that matches your future</h2>
+                <p>Check eligibility, compare scheme conditions, and submit applications in one place.</p>
+            </div>
+            <button type="button" class="hero-button" onclick="scrollToScholarships()">Explore Scholarships</button>
+        </div>
+    </section>
 
-        <h2>Available Scholarships & Schemes</h2>
+
+    <!-- ================= SCHOLARSHIP LIST ================= -->
+
+    <section id="scholarship-page" style="display:none;">
+        <h2 id="scholarship-list">Available Scholarships & Schemes</h2>
 
         <div class="gender-section">
             <h3 class="gender-heading girls-heading">For Girls</h3>
@@ -429,6 +447,30 @@
 
     </footer>
 
+    <div id="authModal" class="auth-modal" hidden>
+        <div class="auth-backdrop" onclick="closeAuthModal()"></div>
+        <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <button type="button" class="auth-close" aria-label="Close sign-in" onclick="closeAuthModal()">×</button>
+            <h2 id="authTitle">Sign in to apply</h2>
+            <p id="authDescription">Use your student account to continue.</p>
+            <div class="auth-tabs" role="tablist">
+                <button type="button" id="loginTab" class="active" onclick="setAuthMode('login')">Sign In</button>
+                <button type="button" id="registerTab" onclick="setAuthMode('register')">Create Account</button>
+            </div>
+            <form id="authForm" onsubmit="submitAuth(event)">
+                <div id="registerNameField" hidden>
+                    <label for="authName">Full name</label>
+                    <input type="text" id="authName" name="name" maxlength="300" autocomplete="name">
+                </div>
+                <label for="authEmail">Email address</label>
+                <input type="email" id="authEmail" name="email" autocomplete="email" required>
+                <label for="authPassword">Password</label>
+                <input type="password" id="authPassword" name="password" minlength="6" autocomplete="current-password" required>
+                <p id="authStatus" role="status" aria-live="polite"></p>
+                <button type="submit" id="authSubmit">Sign In</button>
+            </form>
+        </section>
+    </div>
 
     <!-- JAVASCRIPT -->
 

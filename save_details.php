@@ -19,10 +19,8 @@ if ($validation["errors"] !== []) {
 
 try {
     $student = $validation["student"];
-    $sqliteDirectory = __DIR__ . DIRECTORY_SEPARATOR . "private_data";
-    if (!is_dir($sqliteDirectory) && !mkdir($sqliteDirectory, 0700, true) && !is_dir($sqliteDirectory)) {
-        throw new RuntimeException("Unable to prepare local application storage.");
-    }
+    require_once __DIR__ . DIRECTORY_SEPARATOR . "storage.php";
+    $sqliteDirectory = scholarshipStorageDirectory("data");
     $conn = new PDO(
         "sqlite:" . $sqliteDirectory . DIRECTORY_SEPARATOR . "scholarship_portal.sqlite",
         null,

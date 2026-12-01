@@ -2,12 +2,94 @@
 
 session_set_cookie_params([
     "httponly" => true,
+    "secure" => (
+        (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off")
+        || (($_SERVER["HTTP_X_FORWARDED_PROTO"] ?? "") === "https")
+    ),
     "samesite" => "Strict"
 ]);
 session_start();
 
 if (!isset($_SESSION["admin_csrf_token"])) {
     $_SESSION["admin_csrf_token"] = bin2hex(random_bytes(32));
+}
+
+$adminPassword = getenv("ADMIN_PASSWORD");
+if ($adminPassword === false || strlen($adminPassword) < 16) {
+    http_response_code(503);
+    exit("Admin access is disabled. Configure a strong ADMIN_PASSWORD to enable it.");
+}
+
+$loginError = "";
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["admin_login"])) {
+    $csrfToken = (string) ($_POST["csrf_token"] ?? "");
+    if (!hash_equals($_SESSION["admin_csrf_token"], $csrfToken)) {
+        http_response_code(403);
+        exit("Your admin session expired. Reload and try again.");
+    }
+
+    $submittedPassword = (string) ($_POST["admin_password"] ?? "");
+    if (hash_equals($adminPassword, $submittedPassword)) {
+        session_regenerate_id(true);
+        $_SESSION["admin_authenticated"] = true;
+        $_SESSION["admin_csrf_token"] = bin2hex(random_bytes(32));
+        header("Location: admin.php");
+        exit;
+    }
+    $loginError = "The admin password is incorrect.";
+}
+
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["admin_logout"])) {
+    $csrfToken = (string) ($_POST["csrf_token"] ?? "");
+    if (!hash_equals($_SESSION["admin_csrf_token"], $csrfToken)) {
+        http_response_code(403);
+        exit("Your admin session expired. Reload and try again.");
+    }
+    unset($_SESSION["admin_authenticated"]);
+    session_regenerate_id(true);
+    header("Location: admin.php");
+    exit;
+}
+
+if (empty($_SESSION["admin_authenticated"])) {
+    http_response_code(401);
+    ?>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Admin Sign In</title>
+        <style>
+            body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f7fb; font-family: Arial, sans-serif; }
+            main { width: min(390px, calc(100% - 40px)); padding: 28px; border-radius: 12px; background: white; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+            h1 { margin-top: 0; color: #350412; }
+            label { display: block; margin: 16px 0 6px; font-weight: bold; }
+            input, button { width: 100%; padding: 12px; border-radius: 6px; font-size: 15px; }
+            input { border: 1px solid #bbb; }
+            button { margin-top: 20px; border: 0; color: white; background: #1565c0; cursor: pointer; }
+            p { color: #b00020; }
+            a { display: inline-block; margin-top: 18px; color: #1565c0; }
+        </style>
+    </head>
+    <body>
+    <main>
+        <h1>Admin Sign In</h1>
+        <?php if ($loginError !== ""): ?>
+            <p role="alert"><?= htmlspecialchars($loginError, ENT_QUOTES, "UTF-8") ?></p>
+        <?php endif; ?>
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["admin_csrf_token"], ENT_QUOTES, "UTF-8") ?>">
+            <label for="admin_password">Admin password</label>
+            <input id="admin_password" name="admin_password" type="password" autocomplete="current-password" required>
+            <button type="submit" name="admin_login" value="1">Sign In</button>
+        </form>
+        <a href="/">Back to Scholarship Portal</a>
+    </main>
+    </body>
+    </html>
+    <?php
+    exit;
 }
 
 try {
@@ -75,7 +157,7 @@ try {
                     if (is_array($documents)) {
                         foreach ($documents as $documentName) {
                             if (is_string($documentName) && preg_match('/\A[A-Za-z0-9.]+\z/', $documentName)) {
-                                $documentPath = __DIR__ . DIRECTORY_SEPARATOR . "private_uploads" . DIRECTORY_SEPARATOR . $documentName;
+                                $documentPath = scholarshipStorageDirectory("uploads") . DIRECTORY_SEPARATOR . $documentName;
                                 if (is_file($documentPath)) {
                                     unlink($documentPath);
                                 }
@@ -170,7 +252,7 @@ try {
                         if (is_array($documents)) {
                             foreach ($documents as $documentName) {
                                 if (is_string($documentName) && preg_match('/\A[A-Za-z0-9.]+\z/', $documentName)) {
-                                    $documentPath = __DIR__ . DIRECTORY_SEPARATOR . "private_uploads" . DIRECTORY_SEPARATOR . $documentName;
+                                    $documentPath = scholarshipStorageDirectory("uploads") . DIRECTORY_SEPARATOR . $documentName;
                                     if (is_file($documentPath)) {
                                         unlink($documentPath);
                                     }
@@ -378,6 +460,11 @@ try {
 
 <main>
 <h2>Student Details</h2>
+
+<form class="logout-form" method="post">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["admin_csrf_token"], ENT_QUOTES, "UTF-8") ?>">
+    <button type="submit" name="admin_logout" value="1">Sign Out</button>
+</form>
 
 <div class="admin-actions">
     <span><?= count($rows) ?> saved record<?= count($rows) === 1 ? "" : "s" ?></span>

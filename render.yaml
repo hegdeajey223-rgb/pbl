@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: scholarship-eligibility-portal
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: APP_STORAGE_DIR
+        value: /var/lib/scholarship-portal
+      - key: ADMIN_PASSWORD
+        sync: false

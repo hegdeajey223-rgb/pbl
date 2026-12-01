@@ -2,6 +2,16 @@
 
 header("Content-Type: application/json; charset=utf-8");
 
+session_set_cookie_params([
+    "httponly" => true,
+    "secure" => (
+        (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off")
+        || (($_SERVER["HTTP_X_FORWARDED_PROTO"] ?? "") === "https")
+    ),
+    "samesite" => "Lax",
+]);
+session_start();
+
 function respond(int $status, array $data): void
 {
     http_response_code($status);
@@ -11,6 +21,10 @@ function respond(int $status, array $data): void
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     respond(405, ["error" => "Use POST to submit an application."]);
+}
+
+if (!isset($_SESSION["student_user"])) {
+    respond(401, ["error" => "Sign in to submit this application."]);
 }
 
 require_once "eligibility_rules.php";
@@ -79,18 +93,17 @@ foreach ($documentFields as $field => $label) {
     ];
 }
 
-$uploadDirectory = __DIR__ . DIRECTORY_SEPARATOR . "private_uploads";
-if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0700, true) && !is_dir($uploadDirectory)) {
+require_once __DIR__ . DIRECTORY_SEPARATOR . "storage.php";
+try {
+    $uploadDirectory = scholarshipStorageDirectory("uploads");
+} catch (Throwable $error) {
     error_log("Unable to create the private application upload directory.");
     respond(500, ["error" => "The application service could not prepare secure document storage."]);
 }
 
 $movedFiles = [];
 try {
-    $sqliteDirectory = __DIR__ . DIRECTORY_SEPARATOR . "private_data";
-    if (!is_dir($sqliteDirectory) && !mkdir($sqliteDirectory, 0700, true) && !is_dir($sqliteDirectory)) {
-        throw new RuntimeException("Unable to prepare local application storage.");
-    }
+    $sqliteDirectory = scholarshipStorageDirectory("data");
     $conn = new PDO(
         "sqlite:" . $sqliteDirectory . DIRECTORY_SEPARATOR . "scholarship_portal.sqlite",
         null,

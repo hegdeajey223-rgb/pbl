@@ -54,6 +54,29 @@ header p {
     color: #350412;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.header-actions .portal-tabs {
+    margin-top: 0;
+}
+
+.account-button {
+    min-width: 120px;
+    background: #fff;
+    color: #350412;
+}
+
+.account-button:hover {
+    background: #f8e7ef;
+    color: #350412;
+}
+
 
 /* ================= SECTIONS ================= */
 
@@ -67,6 +90,42 @@ section h2 {
     text-align: center;
     color: #0d47a1;
     margin-bottom: 30px;
+}
+
+.home-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 38px;
+    padding: 38px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #eef5ff, #fff);
+    border: 1px solid #dbe9f8;
+}
+
+.home-hero h2 {
+    margin: 8px 0 12px;
+    text-align: left;
+    font-size: 32px;
+}
+
+.home-hero p {
+    color: #4d5c6b;
+    line-height: 1.6;
+}
+
+.hero-kicker {
+    color: #1565c0 !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+.hero-button {
+    flex: 0 0 auto;
+    padding: 14px 22px;
 }
 
 
@@ -347,6 +406,82 @@ footer {
     font-weight: bold;
 }
 
+.auth-modal[hidden] {
+    display: none;
+}
+
+.auth-modal,
+.auth-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+}
+
+.auth-backdrop {
+    background: rgba(25, 10, 30, 0.62);
+}
+
+.auth-dialog {
+    position: relative;
+    z-index: 1001;
+    max-width: 430px;
+    margin: 8vh auto;
+    padding: 30px;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.auth-dialog h2 {
+    margin-bottom: 8px;
+}
+
+.auth-dialog > p {
+    margin-bottom: 18px;
+    color: #666;
+    text-align: center;
+}
+
+.auth-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    color: #555;
+    font-size: 24px;
+}
+
+.auth-close:hover {
+    background: #f2f2f2;
+    color: #222;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.auth-tabs button {
+    background: #edf1f5;
+    color: #445;
+}
+
+.auth-tabs button.active {
+    background: #1565c0;
+    color: white;
+}
+
+#authStatus {
+    min-height: 20px;
+    margin-top: 12px;
+    color: #b71c1c;
+}
+
 @media (max-width: 700px) {
     .scheme-container {
         grid-template-columns: 1fr;
@@ -354,5 +489,19 @@ footer {
 
     #eligibility-form {
         padding: 22px;
+    }
+
+    .header-actions,
+    .home-hero {
+        flex-direction: column;
+    }
+
+    .home-hero h2 {
+        text-align: center;
+    }
+
+    .home-hero {
+        padding: 28px 20px;
+        text-align: center;
     }
 }

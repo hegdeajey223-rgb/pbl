@@ -1,8 +1,131 @@
 let currentEligibility = null;
 let selectedApplicationScheme = "";
+let signedInUser = null;
+let authMode = "login";
+let authCsrfToken = "";
+
+async function loadAuthStatus() {
+    try {
+        const response = await fetch("auth.php");
+        const data = await response.json();
+        signedInUser = data.signedIn ? data.user : null;
+        authCsrfToken = data.csrfToken || "";
+        updateAccountButton();
+    } catch (error) {
+        console.error("Unable to check sign-in status:", error);
+    }
+}
+
+function updateAccountButton() {
+    const button = document.getElementById("headerAccountButton");
+    if (signedInUser) {
+        button.textContent = `Sign Out · ${signedInUser.name.split(" ")[0]}`;
+        button.onclick = signOut;
+    } else {
+        button.textContent = "Sign In";
+        button.onclick = openAuthModal;
+    }
+}
+
+function openAuthModal() {
+    if (signedInUser) {
+        return;
+    }
+    setAuthMode("login");
+    document.getElementById("authModal").hidden = false;
+    document.getElementById("authEmail").focus();
+}
+
+function closeAuthModal() {
+    document.getElementById("authModal").hidden = true;
+    document.getElementById("authForm").reset();
+}
+
+function setAuthMode(mode) {
+    authMode = mode;
+    const register = mode === "register";
+    document.getElementById("loginTab").classList.toggle("active", !register);
+    document.getElementById("registerTab").classList.toggle("active", register);
+    document.getElementById("registerNameField").hidden = !register;
+    document.getElementById("authName").required = register;
+    document.getElementById("authPassword").autocomplete =
+        register ? "new-password" : "current-password";
+    document.getElementById("authTitle").textContent =
+        register ? "Create your account" : "Sign in to apply";
+    document.getElementById("authDescription").textContent =
+        register ? "Create an account before submitting an application." : "Use your student account to continue.";
+    document.getElementById("authSubmit").textContent =
+        register ? "Create Account" : "Sign In";
+    document.getElementById("authStatus").textContent = "";
+}
+
+async function submitAuth(event) {
+    event.preventDefault();
+    const form = document.getElementById("authForm");
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    const status = document.getElementById("authStatus");
+    const submitButton = document.getElementById("authSubmit");
+    const body = new URLSearchParams(new FormData(form));
+    body.set("action", authMode);
+    body.set("csrf_token", authCsrfToken);
+    status.textContent = "Please wait...";
+    submitButton.disabled = true;
+
+    try {
+        const response = await fetch("auth.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to process sign-in.");
+        }
+        signedInUser = data.user;
+        authCsrfToken = data.csrfToken || authCsrfToken;
+        updateAccountButton();
+        closeAuthModal();
+        if (selectedApplicationScheme) {
+            openApplication(selectedApplicationScheme);
+        }
+    } catch (error) {
+        status.textContent = error.message;
+    } finally {
+        submitButton.disabled = false;
+    }
+}
+
+async function signOut() {
+    const body = new URLSearchParams({
+        action: "logout",
+        csrf_token: authCsrfToken
+    });
+    try {
+        await fetch("auth.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body
+        });
+    } catch (error) {
+        console.error("Unable to sign out:", error);
+    }
+    signedInUser = null;
+    document.getElementById("application-panel").hidden = true;
+    updateAccountButton();
+}
+
+function scrollToScholarships() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("scholarship-page").style.display = "block";
+    document.getElementById("scholarship-page").scrollIntoView({ behavior: "smooth" });
+}
 
 function showForm(gender) {
     document.getElementById("home").style.display = "none";
+    document.getElementById("scholarship-page").style.display = "none";
     document.getElementById("eligibility-form").style.display = "block";
     document.getElementById("application-panel").hidden = true;
     document.getElementById("result").replaceChildren();
@@ -116,6 +239,12 @@ function openApplication(scheme) {
         return;
     }
 
+    if (!signedInUser) {
+        selectedApplicationScheme = scheme;
+        openAuthModal();
+        return;
+    }
+
     selectedApplicationScheme = scheme;
     document.getElementById("applicationScheme").value = scheme;
     document.getElementById("applicationSchemeName").textContent = scheme;
@@ -181,10 +310,13 @@ function closeApplication() {
 function goBack() {
     document.getElementById("eligibility-form").style.display = "none";
     document.getElementById("application-panel").hidden = true;
-    document.getElementById("home").style.display = "block";
+    document.getElementById("home").style.display = "none";
+    document.getElementById("scholarship-page").style.display = "block";
     document.getElementById("result").replaceChildren();
     document.getElementById("eligibilityForm").reset();
     document.getElementById("selectedScheme").textContent = "";
     currentEligibility = null;
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+loadAuthStatus();
