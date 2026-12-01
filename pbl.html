@@ -9,7 +9,7 @@
 
     <link rel="icon" type="image/png" href="/portal-icon.png">
     <link rel="shortcut icon" type="image/png" href="/portal-icon.png">
-    <link rel="stylesheet" href="pbl.css">
+    <link rel="stylesheet" href="pbl.css?v=2">
 </head>
 
 <body>
@@ -387,43 +387,68 @@
             <h2>Apply in this portal</h2>
             <p id="applicationSchemeName"></p>
             <p class="screening-note">
-                Upload clear PDF, JPG, JPEG, or PNG files (maximum 1 MB each).
-                Your application and documents are stored in this portal for review;
+                For each required document, upload a PDF, JPG, JPEG, or PNG file (maximum 1 MB)
+                or enter a short description below. You may provide both. Do not enter full Aadhaar
+                or bank account numbers. Your application and document details are stored in this portal for review;
                 they are not submitted to a government scholarship authority.
             </p>
 
             <form id="applicationForm" enctype="multipart/form-data" onsubmit="submitApplication(event)">
                 <input type="hidden" id="applicationScheme" name="scheme">
 
-                <label for="aadhaar">Aadhaar card</label>
-                <input type="file" id="aadhaar" name="aadhaar" accept=".pdf,.jpg,.jpeg,.png" required>
+                <div class="document-entry">
+                    <label for="aadhaar">Aadhaar card file</label>
+                    <input type="file" id="aadhaar" name="aadhaar" accept=".pdf,.jpg,.jpeg,.png">
+                    <label for="aadhaarDetails">Or enter Aadhaar card details</label>
+                    <textarea id="aadhaarDetails" name="aadhaarDetails" maxlength="500" rows="3"></textarea>
+                </div>
 
-                <label for="incomeCertificate">Income certificate</label>
-                <input type="file" id="incomeCertificate" name="incomeCertificate" accept=".pdf,.jpg,.jpeg,.png" required>
+                <div class="document-entry">
+                    <label for="incomeCertificate">Income certificate file</label>
+                    <input type="file" id="incomeCertificate" name="incomeCertificate" accept=".pdf,.jpg,.jpeg,.png">
+                    <label for="incomeCertificateDetails">Or enter income certificate details</label>
+                    <textarea id="incomeCertificateDetails" name="incomeCertificateDetails" maxlength="500" rows="3"></textarea>
+                </div>
 
-                <label for="marksCard">Previous marks card</label>
-                <input type="file" id="marksCard" name="marksCard" accept=".pdf,.jpg,.jpeg,.png" required>
+                <div class="document-entry">
+                    <label for="marksCard">Previous marks card file</label>
+                    <input type="file" id="marksCard" name="marksCard" accept=".pdf,.jpg,.jpeg,.png">
+                    <label for="marksCardDetails">Or enter previous marks card details</label>
+                    <textarea id="marksCardDetails" name="marksCardDetails" maxlength="500" rows="3"></textarea>
+                </div>
 
-                <label for="collegeId">College ID or admission proof</label>
-                <input type="file" id="collegeId" name="collegeId" accept=".pdf,.jpg,.jpeg,.png" required>
+                <div class="document-entry">
+                    <label for="collegeId">College ID or admission proof file</label>
+                    <input type="file" id="collegeId" name="collegeId" accept=".pdf,.jpg,.jpeg,.png">
+                    <label for="collegeIdDetails">Or enter college ID or admission proof details</label>
+                    <textarea id="collegeIdDetails" name="collegeIdDetails" maxlength="500" rows="3"></textarea>
+                </div>
 
-                <label for="bankPassbook">Bank passbook</label>
-                <input type="file" id="bankPassbook" name="bankPassbook" accept=".pdf,.jpg,.jpeg,.png" required>
+                <div class="document-entry">
+                    <label for="bankPassbook">Bank passbook file</label>
+                    <input type="file" id="bankPassbook" name="bankPassbook" accept=".pdf,.jpg,.jpeg,.png">
+                    <label for="bankPassbookDetails">Or enter bank passbook details</label>
+                    <textarea id="bankPassbookDetails" name="bankPassbookDetails" maxlength="500" rows="3"></textarea>
+                </div>
 
                 <div id="casteCertificateField" hidden>
-                    <label for="casteCertificateDocument">SC/ST caste certificate</label>
+                    <label for="casteCertificateDocument">SC/ST caste certificate file</label>
                     <input type="file" id="casteCertificateDocument" name="casteCertificate" accept=".pdf,.jpg,.jpeg,.png">
+                    <label for="casteCertificateDetails">Or enter SC/ST caste certificate details</label>
+                    <textarea id="casteCertificateDetails" name="casteCertificateDetails" maxlength="500" rows="3"></textarea>
                 </div>
 
                 <div id="swanathProofField" hidden>
-                    <label for="swanathProof">Proof of Swanath special circumstance</label>
+                    <label for="swanathProof">Swanath circumstance proof file</label>
                     <input type="file" id="swanathProof" name="swanathProof" accept=".pdf,.jpg,.jpeg,.png">
+                    <label for="swanathProofDetails">Or enter Swanath circumstance proof details</label>
+                    <textarea id="swanathProofDetails" name="swanathProofDetails" maxlength="500" rows="3"></textarea>
                 </div>
 
                 <label class="consent-label">
                     <input type="checkbox" name="privacy_consent" value="accepted" required>
-                    I consent to storing my details and uploaded documents in this portal
-                    for processing this application.
+                    I consent to storing my details, typed document information, and uploaded files
+                    in this portal for processing this application.
                 </label>
 
                 <p id="applicationStatus" role="status" aria-live="polite"></p>
@@ -480,7 +505,7 @@
 
     <!-- JAVASCRIPT -->
 
-    <script src="pbl.js?v=2"></script>
+    <script src="pbl.js?v=3"></script>
 
 </body>
 

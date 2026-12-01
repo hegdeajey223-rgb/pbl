@@ -542,6 +542,19 @@ foreach ($rows as $row) {
                 echo "<a href=\"download_document.php?file=" . rawurlencode($documentName) . "\" target=\"_blank\">"
                     . htmlspecialchars($label) . "</a>";
             }
+            $typedDocuments = $documents["_typed"] ?? [];
+            if (is_array($typedDocuments)) {
+                foreach ($typedDocuments as $field => $details) {
+                    if (!is_string($details) || trim($details) === "") {
+                        continue;
+                    }
+                    $label = $documentLabels[$field] ?? $field;
+                    echo "<div><strong>" . htmlspecialchars($label, ENT_QUOTES, "UTF-8")
+                        . " (typed):</strong> "
+                        . nl2br(htmlspecialchars(trim($details), ENT_QUOTES, "UTF-8"), false)
+                        . "</div>";
+                }
+            }
         }
     }
     echo "</td>";

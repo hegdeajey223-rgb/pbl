@@ -322,6 +322,40 @@ async function submitApplication(event) {
         return;
     }
 
+    const requiredDocuments = [
+        { file: "aadhaar", details: "aadhaarDetails", label: "Aadhaar card" },
+        { file: "incomeCertificate", details: "incomeCertificateDetails", label: "Income certificate" },
+        { file: "marksCard", details: "marksCardDetails", label: "Previous marks card" },
+        { file: "collegeId", details: "collegeIdDetails", label: "College ID or admission proof" },
+        { file: "bankPassbook", details: "bankPassbookDetails", label: "Bank passbook" }
+    ];
+    if (selectedApplicationScheme === "SC / ST Student Scholarship") {
+        requiredDocuments.push({
+            file: "casteCertificateDocument",
+            details: "casteCertificateDetails",
+            label: "SC/ST caste certificate"
+        });
+    }
+    if (selectedApplicationScheme === "AICTE Swanath Scholarship") {
+        requiredDocuments.push({
+            file: "swanathProof",
+            details: "swanathProofDetails",
+            label: "Swanath circumstance proof"
+        });
+    }
+
+    const missingDocument = requiredDocuments.find((entry) =>
+        document.getElementById(entry.file).files.length === 0
+        && !document.getElementById(entry.details).value.trim()
+    );
+    if (missingDocument) {
+        const documentDetails = document.getElementById(missingDocument.details);
+        document.getElementById("applicationStatus").textContent =
+            `Upload or enter details for ${missingDocument.label}.`;
+        documentDetails.focus();
+        return;
+    }
+
     const applicationData = new FormData(form);
     for (const [key, value] of new FormData(document.getElementById("eligibilityForm"))) {
         applicationData.set(key, value);

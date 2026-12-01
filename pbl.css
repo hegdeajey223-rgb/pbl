@@ -364,6 +364,20 @@ form button {
     background: white;
 }
 
+.application-panel textarea {
+    width: 100%;
+    min-height: 72px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    resize: vertical;
+}
+
+.document-entry {
+    margin-bottom: 20px;
+}
+
 .application-panel .consent-label {
     display: flex;
     align-items: flex-start;

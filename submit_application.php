@@ -67,14 +67,45 @@ $allowedTypes = [
 $maxFileSize = 1024 * 1024;
 $fileInfo = new finfo(FILEINFO_MIME_TYPE);
 $validatedFiles = [];
+$typedDocuments = [];
 
 foreach ($documentFields as $field => $label) {
-    if (!isset($_FILES[$field]) || !is_array($_FILES[$field])) {
-        respond(422, ["error" => "Upload the required document: " . $label . "."]);
+    $detailsValue = $_POST[$field . "Details"] ?? "";
+    if (!is_string($detailsValue)) {
+        respond(422, ["error" => "Enter valid details for " . $label . "."]);
+    }
+    $details = trim($detailsValue);
+    $detailsLength = preg_match_all('/./us', $details);
+    if ($detailsLength === false || $detailsLength > 500) {
+        respond(422, ["error" => "Details for " . $label . " must be no more than 500 characters."]);
     }
 
-    $file = $_FILES[$field];
-    if ($file["error"] !== UPLOAD_ERR_OK || !is_uploaded_file($file["tmp_name"])) {
+    $file = $_FILES[$field] ?? null;
+    if ($file !== null && !is_array($file)) {
+        respond(422, ["error" => "The upload is invalid for " . $label . "."]);
+    }
+    $uploadError = is_array($file) ? ($file["error"] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
+    if (!is_int($uploadError)) {
+        respond(422, ["error" => "The upload is invalid for " . $label . "."]);
+    }
+    $hasUpload = $uploadError !== UPLOAD_ERR_NO_FILE;
+    if (!$hasUpload && $details === "") {
+        respond(422, ["error" => "Upload a file or enter details for " . $label . "."]);
+    }
+    if ($details !== "") {
+        $typedDocuments[$field] = $details;
+    }
+    if (!$hasUpload) {
+        continue;
+    }
+
+    if (
+        $uploadError !== UPLOAD_ERR_OK
+        || !isset($file["tmp_name"], $file["size"])
+        || !is_string($file["tmp_name"])
+        || !is_int($file["size"])
+        || !is_uploaded_file($file["tmp_name"])
+    ) {
         respond(422, ["error" => "The upload failed for " . $label . "."]);
     }
     if ($file["size"] < 1 || $file["size"] > $maxFileSize) {
@@ -168,6 +199,9 @@ try {
             }
             $movedFiles[] = $destination;
             $storedDocuments[$field] = $storedName;
+        }
+        if ($typedDocuments !== []) {
+            $storedDocuments["_typed"] = $typedDocuments;
         }
 
         $answersJson = json_encode($validation["answers"], JSON_UNESCAPED_UNICODE);
@@ -296,6 +330,9 @@ try {
         }
         $movedFiles[] = $destination;
         $storedDocuments[$field] = $storedName;
+    }
+    if ($typedDocuments !== []) {
+        $storedDocuments["_typed"] = $typedDocuments;
     }
 
     $answersJson = json_encode($validation["answers"], JSON_UNESCAPED_UNICODE);
