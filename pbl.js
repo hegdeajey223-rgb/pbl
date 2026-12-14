@@ -6,6 +6,69 @@ let authCsrfToken = "";
 let returnToApplicationAfterSignIn = false;
 let authStatusPromise = null;
 
+const scholarships = [
+    { name: "AICTE Pragati Scholarship", gender: "Female", url: "https://www.aicte-india.org/schemes/students-development-schemes/Pragati" },
+    { name: "PM-USP Central Sector Scholarship", gender: null, url: "https://scholarships.gov.in/" },
+    { name: "SC / ST Student Scholarship", gender: null, url: "https://scholarships.gov.in/" },
+    { name: "AICTE Swanath Scholarship", gender: null, url: "https://www.aicte-india.org/schemes/students-development-schemes/SWANATH" },
+    { name: "National Means-cum-Merit Scholarship", gender: null, url: "https://www.education.gov.in/nmmse" },
+    { name: "Post Matric Scholarship for OBC Students", gender: null, url: "https://socialjustice.gov.in/schemes/44" },
+    { name: "Post Matric Minority Scholarship", gender: null, url: "https://scholarships.gov.in/" },
+    { name: "Indira Gandhi Scholarship for Single Girl Child", gender: "Female", url: "https://www.ugc.gov.in/" },
+    { name: "Inspire Scholarship", gender: null, url: "https://online-inspire.gov.in/" },
+    { name: "Ishan Uday Special Scholarship", gender: null, url: "https://www.ugc.gov.in/" },
+    { name: "Prime Minister's Scholarship Scheme", gender: null, url: "https://desw.gov.in/prime-ministers-scheme-reward-excellence" },
+    { name: "Kotak Kanya Scholarship", gender: "Female", url: "https://kotakeducationfoundation.org/" },
+    { name: "Reliance Foundation Undergraduate Scholarship", gender: null, url: "https://www.reliancefoundation.org/ug-scholarship" },
+    { name: "Tata Capital Pankh Scholarship", gender: null, url: "https://www.tatacapital.com/pankh-scholarship.html" },
+    { name: "HDFC Bank Parivartan ECSS Scholarship", gender: null, url: "https://www.hdfcbank.com/personal/about-us/csr" },
+    { name: "Dr. Ambedkar Post-Matric Scholarship", gender: null, url: "https://socialjustice.gov.in/schemes/44" },
+    { name: "Central Sector Scheme of Top Class Education for SC", gender: null, url: "https://socialjustice.gov.in/schemes/44" },
+    { name: "Post-Matric Scholarship for Persons with Disabilities", gender: null, url: "https://scholarships.gov.in/" },
+    { name: "ONGC Scholarship", gender: null, url: "https://ongcindia.com/web/eng/sustainability/csr/scholarship" },
+    { name: "LIC Golden Jubilee Scholarship", gender: null, url: "https://licindia.in/golden-jubilee-foundation" },
+    { name: "National Overseas Scholarship", gender: null, url: "https://overseas.nic.in/" },
+    { name: "UGC PG Scholarship for University Rank Holders", gender: null, url: "https://www.ugc.gov.in/" },
+    { name: "AICTE Saksham Scholarship", gender: null, url: "https://www.aicte-india.org/schemes/students-development-schemes/Saksham" },
+    { name: "CBSE Merit Scholarship Scheme", gender: null, url: "https://www.cbse.gov.in/cbsenew/scholarship.html" }
+];
+
+function renderScholarships() {
+    const container = document.getElementById("scholarshipContainer");
+    if (!container) {
+        return;
+    }
+    container.replaceChildren();
+    scholarships.forEach((scholarship) => {
+        const card = document.createElement("article");
+        card.className = "scheme-card";
+
+        const title = document.createElement("h3");
+        title.textContent = scholarship.name;
+        card.appendChild(title);
+
+        const actions = document.createElement("div");
+        actions.className = "scheme-card-actions";
+
+        const link = document.createElement("a");
+        link.className = "scheme-link";
+        link.href = scholarship.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Official Website";
+        actions.appendChild(link);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Check Eligibility";
+        button.addEventListener("click", () => showForm(scholarship.gender));
+        actions.appendChild(button);
+        card.appendChild(actions);
+
+        container.appendChild(card);
+    });
+}
+
 async function loadAuthStatus() {
     try {
         const response = await fetch("auth.php");
@@ -407,3 +470,4 @@ function goBack() {
 }
 
 authStatusPromise = loadAuthStatus();
+renderScholarships();

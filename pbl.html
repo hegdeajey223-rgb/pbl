@@ -20,7 +20,8 @@
         <p>Eligibility Checker Portal</p>
         <div class="header-actions">
             <nav class="portal-tabs" aria-label="Portal navigation">
-                <a class="portal-tab active" href="/">Home</a>
+                <a class="portal-tab active" href="/">Public Portal</a>
+                <a class="portal-tab" href="/admin.php">Admin Portal</a>
             </nav>
             <button type="button" id="headerAccountButton" class="account-button" onclick="openAuthModal()">
                 Sign In
@@ -53,105 +54,7 @@
 
     <section id="scholarship-page" style="display:none;">
         <h2 id="scholarship-list">Available Scholarships & Schemes</h2>
-
-        <div class="gender-section">
-            <h3 class="gender-heading girls-heading">For Girls</h3>
-            <div class="scheme-container">
-                <div class="scheme-card">
-                    <h3>AICTE Pragati Scholarship</h3>
-                    <p>Financial assistance for eligible girl students pursuing technical education.</p>
-                    <h4>Eligibility Conditions</h4>
-                    <ul>
-                        <li>Girl student in an AICTE-approved technical course</li>
-                        <li>First year or second-year lateral entry</li>
-                        <li>Annual family income up to ₹8 lakh</li>
-                        <li>Maximum two eligible girls per family</li>
-                    </ul>
-                    <h4>Documents Required</h4>
-                    <ul>
-                        <li>Aadhaar Card</li>
-                        <li>Income Certificate</li>
-                        <li>College Admission Proof</li>
-                        <li>Previous Marks Card</li>
-                        <li>Bank Passbook</li>
-                    </ul>
-                    <button type="button" onclick="showForm('Female')">Check Eligibility</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="gender-section">
-            <h3 class="gender-heading boys-heading">For Boys</h3>
-            <div class="scheme-container">
-                <div class="scheme-card">
-                    <h3>PM-USP Central Sector Scholarship</h3>
-                    <p>Scholarship support for eligible higher-education students.</p>
-                    <h4>Eligibility Conditions</h4>
-                    <ul>
-                        <li>First-year undergraduate student in a regular course</li>
-                        <li>Class 12 result in the board's top 20 percentile</li>
-                        <li>Annual family income up to ₹4.5 lakh</li>
-                        <li>Not receiving another scholarship</li>
-                    </ul>
-                    <h4>Documents Required</h4>
-                    <ul>
-                        <li>Aadhaar Card</li>
-                        <li>Income Certificate</li>
-                        <li>Previous Marks Card</li>
-                        <li>College ID</li>
-                        <li>Bank Passbook</li>
-                    </ul>
-                    <button type="button" onclick="showForm('Male')">Check Eligibility</button>
-                </div>
-
-                <div class="scheme-card">
-                    <h3>SC / ST Student Scholarship</h3>
-                    <p>Financial assistance for eligible students belonging to applicable categories.</p>
-                    <h4>Eligibility Conditions</h4>
-                    <ul>
-                        <li>SC or ST category with a valid caste certificate</li>
-                        <li>Enrolled in a post-matric course</li>
-                        <li>Annual family income up to ₹2.5 lakh for this preliminary check</li>
-                    </ul>
-                    <h4>Documents Required</h4>
-                    <ul>
-                        <li>Aadhaar Card</li>
-                        <li>Caste Certificate</li>
-                        <li>Income Certificate</li>
-                        <li>Previous Marks Card</li>
-                        <li>Bank Passbook</li>
-                    </ul>
-                    <button type="button" onclick="showForm('Male')">Check Eligibility</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="gender-section">
-            <h3 class="gender-heading all-heading">For All Students</h3>
-            <div class="scheme-container">
-                <div class="scheme-card">
-                    <h3>AICTE Swanath Scholarship</h3>
-                    <p>Scholarship support for eligible students in technical education.</p>
-                    <h4>Eligibility Conditions</h4>
-                    <ul>
-                        <li>Orphan, parent(s) deceased due to COVID-19, or ward of personnel martyred in action</li>
-                        <li>First year or second-year lateral entry in an AICTE-approved technical course</li>
-                        <li>Annual family income up to ₹8 lakh</li>
-                    </ul>
-                    <h4>Documents Required</h4>
-                    <ul>
-                        <li>Aadhaar Card</li>
-                        <li>Income Certificate</li>
-                        <li>College ID</li>
-                        <li>Previous Marks Card</li>
-                        <li>Bank Passbook</li>
-                        <li>Proof of the applicable Swanath circumstance</li>
-                    </ul>
-                    <button type="button" onclick="showForm()">Check Eligibility</button>
-                </div>
-            </div>
-        </div>
-
+        <div id="scholarshipContainer" class="scheme-container"></div>
     </section>
 
 

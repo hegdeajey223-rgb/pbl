@@ -84,7 +84,10 @@ if (empty($_SESSION["admin_authenticated"])) {
             <input id="admin_password" name="admin_password" type="password" autocomplete="current-password" required>
             <button type="submit" name="admin_login" value="1">Sign In</button>
         </form>
-        <a href="/">Back to Scholarship Portal</a>
+        <nav aria-label="Portal navigation">
+            <a href="/" style="margin-right:12px;">Public Portal</a>
+            <a href="/admin.php">Admin Portal</a>
+        </nav>
     </main>
     </body>
     </html>

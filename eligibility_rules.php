@@ -102,6 +102,171 @@ function validateScholarshipInput(array $input): array
         $schemes[] = "SC / ST Student Scholarship";
     }
 
+    if (
+        in_array($student["education"], ["PUC", "Diploma"], true)
+        && $student["age"] <= 25
+        && $student["income"] <= 350000
+    ) {
+        $schemes[] = "National Means-cum-Merit Scholarship";
+    }
+
+    if (
+        $student["category"] === "OBC"
+        && in_array($student["education"], ["PUC", "Diploma", "Undergraduate", "Postgraduate"], true)
+        && $student["income"] <= 250000
+    ) {
+        $schemes[] = "Post Matric Scholarship for OBC Students";
+    }
+
+    if (
+        $student["category"] === "Minority"
+        && in_array($student["education"], ["PUC", "Diploma", "Undergraduate", "Postgraduate"], true)
+        && $student["income"] <= 200000
+    ) {
+        $schemes[] = "Post Matric Minority Scholarship";
+    }
+
+    if (
+        $answers["gender"] === "Female"
+        && $student["education"] === "Postgraduate"
+        && $answers["other_scholarship"] === "no"
+        && $student["income"] <= 600000
+    ) {
+        $schemes[] = "Indira Gandhi Scholarship for Single Girl Child";
+    }
+
+    if (
+        in_array($student["education"], ["Undergraduate", "Postgraduate"], true)
+        && $answers["regular_course"] === "yes"
+        && $answers["top_twenty"] === "yes"
+    ) {
+        $schemes[] = "Inspire Scholarship";
+    }
+
+    if (
+        in_array($student["state"], ["Other"], true)
+        && in_array($student["education"], ["Undergraduate", "Postgraduate"], true)
+        && $student["income"] <= 450000
+    ) {
+        $schemes[] = "Ishan Uday Special Scholarship";
+    }
+
+    if (
+        in_array($student["education"], ["Diploma", "Undergraduate", "Postgraduate"], true)
+        && $answers["regular_course"] === "yes"
+        && $answers["other_scholarship"] === "no"
+        && $student["income"] <= 450000
+    ) {
+        $schemes[] = "Prime Minister's Scholarship Scheme";
+    }
+
+    if (
+        $answers["gender"] === "Female"
+        && $student["education"] === "Undergraduate"
+        && $answers["regular_course"] === "yes"
+        && $student["income"] <= 600000
+    ) {
+        $schemes[] = "Kotak Kanya Scholarship";
+    }
+
+    if (
+        $student["education"] === "Undergraduate"
+        && $answers["regular_course"] === "yes"
+        && $student["income"] <= 600000
+    ) {
+        $schemes[] = "Reliance Foundation Undergraduate Scholarship";
+    }
+
+    if (
+        in_array($student["education"], ["PUC", "Diploma", "Undergraduate"], true)
+        && $student["age"] >= 17
+        && $student["income"] <= 400000
+    ) {
+        $schemes[] = "Tata Capital Pankh Scholarship";
+    }
+
+    if (
+        $student["income"] <= 600000
+        && in_array($student["education"], ["PUC", "Diploma", "Undergraduate", "Postgraduate"], true)
+        && $answers["regular_course"] === "yes"
+    ) {
+        $schemes[] = "HDFC Bank Parivartan ECSS Scholarship";
+    }
+
+    if (
+        in_array($student["category"], ["SC", "ST"], true)
+        && in_array($student["education"], ["PUC", "Diploma", "Undergraduate", "Postgraduate"], true)
+        && $answers["caste_certificate"] === "yes"
+        && $student["income"] <= 250000
+    ) {
+        $schemes[] = "Dr. Ambedkar Post-Matric Scholarship";
+    }
+
+    if (
+        $student["category"] === "SC"
+        && $student["education"] === "Postgraduate"
+        && $answers["caste_certificate"] === "yes"
+        && $student["income"] <= 800000
+    ) {
+        $schemes[] = "Central Sector Scheme of Top Class Education for SC";
+    }
+
+    if (
+        in_array($student["education"], ["PUC", "Diploma", "Undergraduate", "Postgraduate"], true)
+        && $student["income"] <= 300000
+    ) {
+        $schemes[] = "Post-Matric Scholarship for Persons with Disabilities";
+    }
+
+    if (
+        in_array($student["education"], ["Diploma", "Undergraduate", "Postgraduate"], true)
+        && $answers["regular_course"] === "yes"
+        && $answers["top_twenty"] === "yes"
+        && $student["income"] <= 500000
+    ) {
+        $schemes[] = "ONGC Scholarship";
+    }
+
+    if (
+        in_array($student["education"], ["PUC", "Diploma", "Undergraduate"], true)
+        && $student["income"] <= 400000
+        && $answers["regular_course"] === "yes"
+    ) {
+        $schemes[] = "LIC Golden Jubilee Scholarship";
+    }
+
+    if (
+        $student["education"] === "Postgraduate"
+        && $answers["top_twenty"] === "yes"
+        && $student["income"] <= 600000
+    ) {
+        $schemes[] = "National Overseas Scholarship";
+    }
+
+    if (
+        $student["education"] === "Postgraduate"
+        && $answers["regular_course"] === "yes"
+        && $answers["top_twenty"] === "yes"
+    ) {
+        $schemes[] = "UGC PG Scholarship for University Rank Holders";
+    }
+
+    if (
+        $eligibleAicteCourse
+        && $student["income"] <= 800000
+    ) {
+        $schemes[] = "AICTE Saksham Scholarship";
+    }
+
+    if (
+        $student["education"] === "PUC"
+        && $answers["top_twenty"] === "yes"
+        && $answers["other_scholarship"] === "no"
+        && $student["income"] <= 500000
+    ) {
+        $schemes[] = "CBSE Merit Scholarship Scheme";
+    }
+
     return [
         "errors" => [],
         "student" => $student,

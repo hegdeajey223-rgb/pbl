@@ -164,6 +164,22 @@ try {
                 submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )"
         );
+        $conn->exec(
+            "CREATE TABLE IF NOT EXISTS application_references (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )"
+        );
+        $highestExistingApplication = (int) $conn->query(
+            "SELECT COALESCE(MAX(id), 0) FROM applications"
+        )->fetchColumn();
+        $highestReference = (int) $conn->query(
+            "SELECT COALESCE(MAX(id), 0) FROM application_references"
+        )->fetchColumn();
+        if ($highestReference < $highestExistingApplication) {
+            $seedReference = $conn->prepare("INSERT INTO application_references (id) VALUES (?)");
+            $seedReference->execute([$highestExistingApplication]);
+        }
 
         $conn->beginTransaction();
         $student = $validation["student"];
@@ -209,11 +225,16 @@ try {
         if ($answersJson === false || $documentsJson === false) {
             throw new RuntimeException("Unable to encode application data.");
         }
-        $statement = $conn->prepare(
-            "INSERT INTO applications (student_id, scheme, eligibility_answers, documents) VALUES (?, ?, ?, ?)"
+        $referenceStatement = $conn->prepare(
+            "INSERT INTO application_references DEFAULT VALUES"
         );
-        $statement->execute([$studentId, $scheme, $answersJson, $documentsJson]);
+        $referenceStatement->execute();
         $applicationId = (int) $conn->lastInsertId();
+
+        $statement = $conn->prepare(
+            "INSERT INTO applications (id, student_id, scheme, eligibility_answers, documents) VALUES (?, ?, ?, ?, ?)"
+        );
+        $statement->execute([$applicationId, $studentId, $scheme, $answersJson, $documentsJson]);
         $conn->commit();
 
         respond(201, ["success" => true, "application_id" => $applicationId]);
