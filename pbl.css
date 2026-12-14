@@ -155,54 +155,6 @@ section h2 {
     line-height: 1.4;
 }
 
-.scheme-card p {
-    color: #555;
-    line-height: 1.6;
-    margin-bottom: 18px;
-}
-
-.scheme-card h4 {
-    color: #333;
-    margin-bottom: 10px;
-}
-
-
-/* Documents list on cards */
-
-.scheme-card ul {
-    margin-left: 20px;
-    margin-bottom: 20px;
-}
-
-.scheme-card li {
-    margin-bottom: 7px;
-    color: #555;
-}
-
-.scheme-card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-}
-
-.scheme-link {
-    display: inline-block;
-    padding: 12px 20px;
-    border: 1px solid #1565c0;
-    border-radius: 6px;
-    color: #1565c0;
-    background: white;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.scheme-link:hover {
-    background: #eef5ff;
-}
-
-
 /* ================= BUTTONS ================= */
 
 button {
