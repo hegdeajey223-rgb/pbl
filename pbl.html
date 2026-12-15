@@ -9,7 +9,7 @@
 
     <link rel="icon" type="image/png" href="/portal-icon.png">
     <link rel="shortcut icon" type="image/png" href="/portal-icon.png">
-    <link rel="stylesheet" href="pbl.css?v=4">
+    <link rel="stylesheet" href="pbl.css?v=5">
 </head>
 
 <body>
@@ -29,7 +29,66 @@
     </header>
 
 
-    <!-- ================= LANDING PAGE ================= -->
+    <!-- ================= WELCOME HOMEPAGE ================= -->
+
+    <section id="welcome" class="welcome-home" aria-labelledby="welcomeTitle">
+        <div class="welcome-panel">
+            <div class="welcome-copy">
+                <p class="welcome-eyebrow">Scholarship guidance made simple</p>
+                <h2 id="welcomeTitle">Your next opportunity starts here.</h2>
+                <p class="welcome-description">
+                    Discover scholarships, understand what you need, and find out which opportunities
+                    may fit your education goals.
+                </p>
+                <div class="welcome-actions">
+                    <button type="button" class="welcome-primary" onclick="scrollToPortal()">
+                        Explore scholarships <span aria-hidden="true">→</span>
+                    </button>
+                    <button type="button" class="welcome-secondary" onclick="showEligibilityOptions()">
+                        Check my eligibility
+                    </button>
+                </div>
+                <div class="welcome-highlights" aria-label="Portal highlights">
+                    <span><strong>24</strong> schemes to explore</span>
+                    <span><strong>1</strong> simple eligibility check</span>
+                </div>
+            </div>
+
+            <div class="welcome-visual" aria-hidden="true">
+                <div class="welcome-orbit welcome-orbit-one"></div>
+                <div class="welcome-orbit welcome-orbit-two"></div>
+                <div class="welcome-preview">
+                    <div class="preview-heading">
+                        <span class="preview-icon">S</span>
+                        <span>Scholarship planner</span>
+                        <span class="preview-status">READY</span>
+                    </div>
+                    <p class="preview-title">A clearer path to support</p>
+                    <div class="preview-step">
+                        <span class="preview-step-number">01</span>
+                        <span><strong>Explore</strong><small>Browse available schemes</small></span>
+                        <span class="preview-check">✓</span>
+                    </div>
+                    <div class="preview-step">
+                        <span class="preview-step-number">02</span>
+                        <span><strong>Prepare</strong><small>See common documents</small></span>
+                        <span class="preview-check">✓</span>
+                    </div>
+                    <div class="preview-step preview-step-current">
+                        <span class="preview-step-number">03</span>
+                        <span><strong>Check</strong><small>Find possible matches</small></span>
+                        <span class="preview-arrow">→</span>
+                    </div>
+                    <p class="preview-note">Start with one simple step.</p>
+                </div>
+                <div class="welcome-sparkle sparkle-one">✦</div>
+                <div class="welcome-sparkle sparkle-two">✧</div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= PORTAL OPTIONS ================= -->
 
     <section id="home" class="landing-page">
         <div class="sketch-board" aria-label="Scholarship portal options">
@@ -421,7 +480,7 @@
 
     <!-- JAVASCRIPT -->
 
-    <script src="pbl.js?v=5"></script>
+    <script src="pbl.js?v=6"></script>
 
 </body>
 

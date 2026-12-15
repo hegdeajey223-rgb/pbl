@@ -190,6 +190,7 @@ async function signOut() {
         document.getElementById("application-panel").hidden = true;
         document.getElementById("eligibility-form").style.display = "none";
         document.getElementById("scholarship-page").style.display = "none";
+        document.getElementById("welcome").style.display = "block";
         document.getElementById("home").style.display = "block";
         document.getElementById("result").replaceChildren();
         document.getElementById("eligibilityForm").reset();
@@ -203,6 +204,10 @@ async function signOut() {
 
 function scrollToScholarships() {
     showScholarships();
+}
+
+function scrollToPortal() {
+    document.getElementById("home").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function showDocuments() {
@@ -224,6 +229,7 @@ async function showEligibilityOptions() {
 }
 
 function showScholarships() {
+    document.getElementById("welcome").style.display = "none";
     document.getElementById("home").style.display = "none";
     document.getElementById("scholarship-page").style.display = "block";
     document.getElementById("scholarship-page").scrollIntoView({ behavior: "smooth" });
@@ -234,6 +240,7 @@ function showForm(gender) {
         openAuthModal();
         return;
     }
+    document.getElementById("welcome").style.display = "none";
     document.getElementById("home").style.display = "none";
     document.getElementById("scholarship-page").style.display = "none";
     document.getElementById("eligibility-form").style.display = "block";
