@@ -4,6 +4,7 @@ let signedInUser = null;
 let authMode = "login";
 let authCsrfToken = "";
 let returnToApplicationAfterSignIn = false;
+let returnToEligibilityAfterSignIn = false;
 let authStatusPromise = null;
 
 const scholarships = [
@@ -46,12 +47,6 @@ function renderScholarships() {
         const title = document.createElement("h3");
         title.textContent = scholarship.name;
         card.appendChild(title);
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = "Check Eligibility";
-        button.addEventListener("click", () => showForm(scholarship.gender));
-        card.appendChild(button);
 
         container.appendChild(card);
     });
@@ -105,6 +100,7 @@ function openAuthModal() {
 function closeAuthModal() {
     document.getElementById("authModal").hidden = true;
     document.getElementById("authForm").reset();
+    returnToEligibilityAfterSignIn = false;
 }
 
 function setAuthMode(mode) {
@@ -119,7 +115,7 @@ function setAuthMode(mode) {
     document.getElementById("authTitle").textContent =
         register ? "Create your account" : "Sign in to access scholarships";
     document.getElementById("authDescription").textContent =
-        register ? "Create an account to view scholarships and apply." : "Use your student account to view scholarships and apply.";
+        register ? "Create an account to check eligibility and apply." : "Use your student account to check eligibility and apply.";
     document.getElementById("authSubmit").textContent =
         register ? "Create Account" : "Sign In";
     document.getElementById("authStatus").textContent = "";
@@ -153,10 +149,14 @@ async function submitAuth(event) {
         signedInUser = data.user;
         authCsrfToken = data.csrfToken || authCsrfToken;
         updateAccountButton();
+        const shouldOpenEligibility = returnToEligibilityAfterSignIn;
+        returnToEligibilityAfterSignIn = false;
         closeAuthModal();
         if (returnToApplicationAfterSignIn && selectedApplicationScheme) {
             returnToApplicationAfterSignIn = false;
             openApplication(selectedApplicationScheme);
+        } else if (shouldOpenEligibility) {
+            showForm();
         } else {
             showScholarships();
         }
@@ -185,6 +185,7 @@ async function signOut() {
         signedInUser = null;
         selectedApplicationScheme = "";
         returnToApplicationAfterSignIn = false;
+        returnToEligibilityAfterSignIn = false;
         currentEligibility = null;
         document.getElementById("application-panel").hidden = true;
         document.getElementById("eligibility-form").style.display = "none";
@@ -200,14 +201,7 @@ async function signOut() {
     }
 }
 
-async function scrollToScholarships() {
-    if (authStatusPromise) {
-        await authStatusPromise;
-    }
-    if (!signedInUser) {
-        openAuthModal();
-        return;
-    }
+function scrollToScholarships() {
     showScholarships();
 }
 
@@ -217,19 +211,19 @@ function showDocuments() {
     panel.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function showEligibilityOptions() {
+async function showEligibilityOptions() {
+    if (authStatusPromise) {
+        await authStatusPromise;
+    }
     if (!signedInUser) {
+        returnToEligibilityAfterSignIn = true;
         openAuthModal();
         return;
     }
-    showScholarships();
+    showForm();
 }
 
 function showScholarships() {
-    if (!signedInUser) {
-        openAuthModal();
-        return;
-    }
     document.getElementById("home").style.display = "none";
     document.getElementById("scholarship-page").style.display = "block";
     document.getElementById("scholarship-page").scrollIntoView({ behavior: "smooth" });
@@ -245,7 +239,7 @@ function showForm(gender) {
     document.getElementById("eligibility-form").style.display = "block";
     document.getElementById("application-panel").hidden = true;
     document.getElementById("result").replaceChildren();
-    document.getElementById("selectedScheme").textContent = "Check your eligibility for this scholarship";
+    document.getElementById("selectedScheme").textContent = "Check your eligibility for available scholarships";
     if (gender) {
         document.getElementById("gender").value = gender;
     }
