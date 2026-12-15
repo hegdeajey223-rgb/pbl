@@ -32,19 +32,33 @@
     <!-- ================= LANDING PAGE ================= -->
 
     <section id="home" class="landing-page">
-        <div class="home-hero">
-            <div>
-                <p class="hero-kicker">Student scholarship support</p>
-                <h2>Find a scholarship that matches your future</h2>
-                <p>Check eligibility, compare scheme conditions, and submit applications in one place.</p>
-            </div>
-            <button
-                type="button"
-                id="exploreScholarshipsButton"
-                class="hero-button"
-                onclick="scrollToScholarships()">
-                Sign In to Explore Scholarships
+        <div class="sketch-board" aria-label="Scholarship portal options">
+            <p class="sketch-kicker">Student scholarship support</p>
+            <h2>Available scholarships</h2>
+
+            <button type="button" class="sketch-button sketch-list" onclick="scrollToScholarships()">
+                List
             </button>
+
+            <button type="button" class="sketch-button sketch-documents" onclick="showDocuments()">
+                Documents required
+            </button>
+
+            <button type="button" class="sketch-button sketch-eligibility" onclick="showEligibilityOptions()">
+                Check eligibility
+            </button>
+        </div>
+
+        <div id="documentPanel" class="document-panel" hidden>
+            <h2>Common documents required</h2>
+            <ul>
+                <li>Aadhaar card</li>
+                <li>Income certificate</li>
+                <li>Previous marks card</li>
+                <li>College ID or admission proof</li>
+                <li>Bank passbook</li>
+            </ul>
+            <p>Scheme-specific documents may also be requested.</p>
         </div>
     </section>
 

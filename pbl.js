@@ -81,11 +81,15 @@ function updateAccountButton() {
     if (signedInUser) {
         button.textContent = `Sign Out · ${signedInUser.name.split(" ")[0]}`;
         button.onclick = signOut;
-        exploreButton.textContent = "Explore Scholarships";
+        if (exploreButton) {
+            exploreButton.textContent = "Explore Scholarships";
+        }
     } else {
         button.textContent = "Sign In";
         button.onclick = openAuthModal;
-        exploreButton.textContent = "Sign In to Explore Scholarships";
+        if (exploreButton) {
+            exploreButton.textContent = "Sign In to Explore Scholarships";
+        }
     }
 }
 
@@ -200,6 +204,20 @@ async function scrollToScholarships() {
     if (authStatusPromise) {
         await authStatusPromise;
     }
+    if (!signedInUser) {
+        openAuthModal();
+        return;
+    }
+    showScholarships();
+}
+
+function showDocuments() {
+    const panel = document.getElementById("documentPanel");
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function showEligibilityOptions() {
     if (!signedInUser) {
         openAuthModal();
         return;
